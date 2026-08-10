@@ -17,10 +17,12 @@
   - `command: clear` – 清空所有聊天记录
   - `command: delete N` – 删除最后 N 条消息
   - `command: change_color 用户名 新颜色` – 修改指定用户的显示颜色（影响后续消息）
+  - 禁言/解禁：通过 `/api/mute`、`/api/unmute` 接口实现（UI 上的用户/消息操作菜单）
+- 🔔 **@提及声音提醒**：消息中 @ 到本人时播放提示音，并高亮显示提及内容
 - 🔐 **安全注册**：需要邀请码方可注册，初始邀请码在首次初始化时自动生成并展示
 - 👥 **在线列表**：动态显示当前在线用户
 - 💾 **MongoDB 持久化**：所有消息存入数据库，重启后数据不丢失（若 MongoDB 不可用，自动降级为内存存储）
-- 🎨 **前端友好**：集成 Font Awesome、Highlight.js、jQuery、html2canvas（通过 CDN 引入）
+- 🎨 **前端友好**：Font Awesome、Highlight.js、jQuery 本地引入（`static/js/`），html2canvas 通过 CDN 引入
 
 ---
 
@@ -147,6 +149,8 @@ python server.py
 
 命令执行成功或失败都会有日志记录（`log.txt`）。
 
+除上述文本命令外，管理员还可通过聊天界面的用户/消息操作菜单进行禁言与解禁（后端接口为 `POST /api/mute`、`POST /api/unmute`，禁言时长 1-86400 秒）。
+
 ---
 
 ## 🎨 自定义与进阶
@@ -177,13 +181,19 @@ app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 限制为 16MB
 
 ### 前端库
 
-项目通过 CDN 引入了以下库（无需本地放置）：
-- Font Awesome 5
-- Highlight.js
-- jQuery
-- html2canvas
+以下库已本地化，直接放入 `static/` 目录引用（无需 CDN）：
+- Font Awesome（`static/js/font-awesome/`）
+- Highlight.js（`static/js/highlight.js/`，含 `highlight.min.js` 与主题样式）
+- jQuery（`static/js/jquery/`，含 `jquery.min.js` 与 `jquery.form.js`）
 
-如需离线使用，可将文件放入 `static/` 并修改模板中的引用路径。
+`html2canvas` 仍通过 CDN 引入（`templates/chat.html` 中的 `cdn.jsdelivr.net` 链接）。
+
+### 目录结构
+
+- `server.py` – Flask 后端（消息、认证、禁言、文件上传、初始化向导等）
+- `templates/` – 服务端模板（`chat.html`、`login.html`、`register.html`、`init.html` 等）
+- `static/` – 前端静态资源（CSS/JS 库、图标、`uploads/` 上传目录）
+- `frontend/` – 独立的 Vite 前端工程（TypeScript，`dist/` 为其构建产物，包含 `index.html` 与 `assets/`，由 `vite.config.js` 配置）；当前聊天主界面仍使用 `templates/chat.html`
 
 ---
 
