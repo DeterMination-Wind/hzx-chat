@@ -1,6 +1,7 @@
 # syh's chatter
 
-> [NOTE] 若有反馈，请发送反馈到bugsoc@qq.com / If you have any feedback, please send it to bugsoc@qq.com
+> [!NOTE]
+> 若有反馈，请发送反馈到bugsoc@qq.com / If you have any feedback, please send it to bugsoc@qq.com
 
 一个基于 **Flask** 和 **MongoDB** 的轻量级聊天室应用，支持多用户实时交流、文件上传、管理员控制、邀请码注册等功能。  
 **新特性**：首次启动时提供 **Web 初始化向导**，无需手动编辑配置文件或数据文件，一切通过界面完成。
